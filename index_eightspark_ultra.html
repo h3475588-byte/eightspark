@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EIGHTSPARK PROJECT — Premium Digital Experience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#030508;color:#f5f7fb;font-family:Inter,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(0,119,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,119,255,.035) 1px,transparent 1px);background-size:50px 50px;z-index:-1}
+nav{position:fixed;top:0;left:0;width:100%;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:rgba(3,5,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid #172131;z-index:20}
+.logo{font:800 20px Orbitron;color:#fff;letter-spacing:2px}.logo span{color:#1684ff}
+.navlinks{display:flex;gap:28px}.navlinks a{color:#cbd3df;text-decoration:none;font:600 12px Orbitron;transition:.25s}.navlinks a:hover{color:#1684ff}
+.btn{border:1px solid #087cff;background:linear-gradient(135deg,#087cff,#0052b8);color:white;padding:13px 22px;border-radius:5px;text-decoration:none;font:700 12px Orbitron;box-shadow:0 0 25px rgba(0,119,255,.18);transition:.25s;display:inline-block}.btn:hover{transform:translateY(-2px);box-shadow:0 0 35px rgba(0,119,255,.38)}
+.btn.alt{background:transparent}
+section{min-height:100vh;padding:120px 7% 80px;display:flex;align-items:center;position:relative;border-bottom:1px solid #101923}
+.hero{padding-top:140px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;width:100%}
+.kicker{color:#1584ff;font:600 12px Orbitron;letter-spacing:2px;margin-bottom:22px}.title{font:800 clamp(48px,7vw,92px)/.9 Orbitron;letter-spacing:2px}.title span{color:#1684ff;text-shadow:0 0 35px rgba(22,132,255,.3)}
+.desc{max-width:560px;color:#aab4c2;line-height:1.8;margin:28px 0 34px}.actions{display:flex;gap:14px;flex-wrap:wrap}
+.robot{height:520px;border:1px solid #173457;border-radius:18px;position:relative;overflow:hidden;background:radial-gradient(circle at 55% 40%,#0b4c91 0,#071426 25%,#030508 67%);box-shadow:inset 0 0 80px rgba(0,90,255,.12),0 0 50px rgba(0,75,180,.08)}
+.robot:before{content:"ROBOT";position:absolute;inset:12%;border:1px solid #0b6bd5;border-radius:45% 45% 30% 30%;opacity:.18;box-shadow:0 0 40px #087cff}
+.robot:after{content:"◉";position:absolute;top:40%;left:47%;font-size:70px;color:#1684ff;text-shadow:0 0 30px #1684ff}
+.number{position:absolute;right:6%;bottom:20%;font:700 70px Orbitron;color:#0b68cc;opacity:.35}
+.inner{width:100%}.section-head{max-width:700px;margin-bottom:45px}.section-head h2{font:700 clamp(32px,5vw,58px) Orbitron;margin:10px 0}.section-head p{color:#98a4b3;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:28px;border:1px solid #1a2b3f;background:linear-gradient(145deg,rgba(9,22,37,.8),rgba(3,7,12,.85));border-radius:10px;transition:.3s}.card:hover{transform:translateY(-8px);border-color:#1684ff;box-shadow:0 15px 45px rgba(0,100,255,.12)}.icon{font-size:32px;color:#1684ff;margin-bottom:18px}.card h3{font:600 18px Orbitron;margin-bottom:12px}.card p{color:#8d99a8;line-height:1.7;font-size:14px}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project{min-height:260px;padding:25px;border:1px solid #18293b;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(circle at 70% 20%,#0a3561,#050a10 55%);position:relative;overflow:hidden}.project:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #087cff;border-radius:50%;right:-55px;top:-55px;box-shadow:0 0 35px rgba(0,124,255,.18)}.project>*{position:relative}.tag{color:#1684ff;font:600 10px Orbitron;margin-bottom:8px}.project h3{font:600 18px Orbitron;margin-bottom:8px}.project p{color:#9ba7b6;font-size:13px;line-height:1.6}
+.contact-box{display:grid;grid-template-columns:1fr 1fr;gap:20px}.contact-card{padding:30px;border:1px solid #1b2c3e;background:#050a10;border-radius:10px}.contact-card p{color:#a0abba;margin-top:10px;line-height:1.7}
+footer{padding:35px 7%;display:flex;justify-content:space-between;color:#647184;font-size:12px;border-top:1px solid #111c27}
+.back{position:fixed;right:25px;bottom:25px;width:48px;height:48px;border:1px solid #1684ff;background:#03080f;color:#1684ff;border-radius:50%;cursor:pointer;font-size:20px;z-index:15;box-shadow:0 0 20px rgba(0,119,255,.2)}
+.reveal{opacity:0;transform:translateY(45px);transition:opacity .8s ease,transform .8s ease}.reveal.show{opacity:1;transform:none}
+@media(max-width:800px){
+  body:before{background-size:34px 34px}
+  nav{height:64px;padding:0 5%;gap:12px}.navlinks{display:none}nav>.btn{padding:11px 14px;font-size:10px;white-space:nowrap}
+  section{min-height:auto;padding:88px 5% 64px;scroll-margin-top:64px}.hero{min-height:100svh;padding-top:96px;padding-bottom:56px}
+  .hero-grid,.contact-box{grid-template-columns:minmax(0,1fr);gap:34px}.hero-grid{align-content:center}
+  .title{font-size:clamp(38px,12vw,58px);line-height:.96;letter-spacing:0;overflow-wrap:anywhere}.desc{margin:22px 0 28px;line-height:1.7}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions .btn{display:flex;min-height:46px;align-items:center;justify-content:center;padding:12px 10px;text-align:center;font-size:10px}
+  .robot{height:clamp(270px,88vw,380px);border-radius:14px}.robot:after{font-size:56px}.number{font-size:54px}
+  .section-head{margin-bottom:30px}.section-head h2{font-size:clamp(28px,9vw,42px);line-height:1.08;overflow-wrap:anywhere}.section-head p{line-height:1.7}
+  .cards,.projects{grid-template-columns:minmax(0,1fr);gap:14px}.card{padding:22px}.project{min-height:220px;padding:22px}
+  .contact-box{gap:14px}.contact-card{padding:22px;min-width:0}.contact-card p{overflow-wrap:anywhere}
+  footer{padding:28px 5% 90px;flex-direction:column;align-items:flex-start;gap:12px;line-height:1.6}
+  .back{right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px}
+}
+@media(max-width:420px){
+  .logo{font-size:17px;letter-spacing:1px}nav>.btn{padding:10px 11px;font-size:9px}
+  .actions{grid-template-columns:1fr}.actions .btn{width:100%}
+  .kicker{font-size:10px;line-height:1.5;letter-spacing:1.5px;margin-bottom:16px}
+  .title{font-size:clamp(34px,12vw,46px)}.robot{height:260px}.robot:after{left:43%}
+}
+@media(hover:none){.card:hover,.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+/* ===== RATING & SPECIAL EFFECTS ===== */
+.rating-section{overflow:hidden}
+.rating-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rating-card{position:relative;min-height:190px;padding:28px 22px;border:1px solid #20344b;border-radius:14px;background:linear-gradient(145deg,rgba(8,18,31,.95),rgba(3,6,11,.96));color:#fff;cursor:pointer;text-align:left;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.rating-card:before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-60px;top:-70px;background:radial-gradient(circle,rgba(22,132,255,.18),transparent 68%);transition:.4s}
+.rating-card:hover{transform:translateY(-9px) scale(1.015);border-color:#1684ff;box-shadow:0 18px 55px rgba(0,100,255,.16)}
+.rating-card:active{transform:translateY(-3px) scale(.99)}
+.rating-icon{display:block;font-size:42px;margin-bottom:22px;text-shadow:0 0 22px rgba(255,255,255,.22)}
+.rating-card strong{display:block;font:700 17px Orbitron;letter-spacing:.5px}
+.rating-card small{display:block;margin-top:10px;color:#8f9cac;line-height:1.6;font-size:12px}
+.rating-epic:hover,.rating-epic.selected{border-color:#e8cc76;box-shadow:0 0 55px rgba(238,203,111,.28)}
+.rating-good:hover,.rating-good.selected{border-color:#ff6a16;box-shadow:0 0 55px rgba(255,82,12,.25)}
+.rating-bad:hover,.rating-bad.selected{border-color:#7c91a5;box-shadow:0 0 55px rgba(95,125,150,.22)}
+.rating-result{margin-top:22px;min-height:86px;padding:20px 24px;display:flex;align-items:center;gap:18px;border:1px solid #17293b;border-radius:12px;background:rgba(5,10,16,.75);transition:.35s}
+.rating-result>span{font-size:30px;color:#1684ff;text-shadow:0 0 20px currentColor}
+.rating-result b{font:700 14px Orbitron}
+.rating-result p{margin-top:6px;color:#8e9aaa;font-size:13px}
+.rating-result.epic{border-color:#d8b45b;box-shadow:0 0 35px rgba(218,178,77,.18)}
+.rating-result.good{border-color:#ff6a16;box-shadow:0 0 35px rgba(255,82,12,.16)}
+.rating-result.bad{border-color:#6d8498;box-shadow:0 0 35px rgba(95,125,150,.16)}
+
+.effect-layer{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;opacity:0}
+.effect-layer.active{opacity:1}
+.effect-flash{position:absolute;inset:0;opacity:0;animation:flash .65s ease-out forwards}
+.effect-particle{position:absolute;left:50%;top:50%;font-size:26px;animation:effectFly 1.8s cubic-bezier(.15,.7,.2,1) forwards}
+@keyframes effectFly{0%{transform:translate(-50%,-50%) scale(.15) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--s)) rotate(var(--r));opacity:0}}
+@keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+
+/* Sangat bagus: cahaya mewah, cincin energi, kilau modern */
+.epic-effect .effect-flash{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.42),rgba(255,215,120,.16) 18%,transparent 50%)}
+.epic-effect:before,.epic-effect:after{content:"";position:absolute;left:50%;top:50%;border:1px solid rgba(255,221,137,.8);border-radius:50%;transform:translate(-50%,-50%);animation:royalRing 1.7s ease-out forwards}
+.epic-effect:before{width:80px;height:80px;box-shadow:0 0 35px rgba(255,220,130,.8),inset 0 0 25px rgba(255,255,255,.3)}
+.epic-effect:after{width:220px;height:220px;border-color:rgba(145,205,255,.55);animation-delay:.12s}
+@keyframes royalRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9) rotate(180deg)}}
+
+/* Bagus: api + bara */
+.good-effect .effect-flash{background:radial-gradient(circle at 50% 65%,rgba(255,205,75,.35),rgba(255,55,0,.2) 25%,transparent 55%)}
+.good-effect:before{content:"";position:absolute;left:50%;bottom:5%;width:180px;height:260px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 80%,rgba(255,110,0,.5),transparent 60%);filter:blur(18px);animation:fireBurst 1.5s ease-out forwards}
+@keyframes fireBurst{0%{opacity:0;transform:translateX(-50%) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.5)}}
+
+/* Ghost Rider style silhouette: singkat dan samar, bukan gambar permanen */
+.ghost-rider{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.5);font-size:min(22vw,180px);color:rgba(255,145,30,.12);text-shadow:0 0 12px rgba(255,65,0,.65),0 0 35px rgba(255,95,0,.3);opacity:0;animation:ghostRider 1.15s ease-out forwards}
+@keyframes ghostRider{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}22%{opacity:.5}55%{opacity:.22}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+
+/* Buruk: toolbox */
+.bad-effect .effect-flash{background:radial-gradient(circle at 50% 50%,rgba(130,155,175,.2),transparent 45%)}
+.tool-particle{filter:drop-shadow(0 0 7px rgba(150,180,205,.45))}
+@keyframes toolSparks{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(var(--r))}}
+.bad-effect:after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;border:1px dashed rgba(180,200,215,.55);border-radius:50%;transform:translate(-50%,-50%);animation:gearCore 1.4s linear forwards}
+@keyframes gearCore{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6) rotate(360deg)}}
+
+body.epic-mode{animation:epicPulse 1.5s ease}
+body.good-mode{animation:firePulse 1.2s ease}
+body.bad-mode{animation:upgradePulse 1.2s ease}
+@keyframes epicPulse{0%,100%{filter:none}30%{filter:brightness(1.25) saturate(1.2)}}
+@keyframes firePulse{0%,100%{filter:none}35%{filter:brightness(1.2) saturate(1.3)}}
+@keyframes upgradePulse{0%,100%{filter:none}40%{filter:brightness(1.12) contrast(1.08)}}
+
+@media(max-width:800px){
+  .rating-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .rating-card{min-height:145px;padding:22px}
+  .rating-icon{font-size:34px;margin-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rating-card,.rating-result{transition:none}
+  .effect-particle,.effect-flash,.ghost-rider{animation:none!important}
+}
+
+
+/* ===== PREMIUM LIGHT THEME ===== */
+html,body{background:#f6f8fc!important;color:#182235!important}
+body:before{background:linear-gradient(rgba(37,99,235,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.045) 1px,transparent 1px)!important;background-size:50px 50px!important}
+nav{background:rgba(255,255,255,.9)!important;border-bottom:1px solid #e3e9f2!important;box-shadow:0 8px 30px rgba(31,50,85,.07)}
+.logo{color:#182235!important}
+.navlinks a{color:#596579!important}
+.navlinks a:hover{color:#2563eb!important}
+.btn{background:linear-gradient(135deg,#4f8df7,#2455d6)!important;border-color:#3b72e8!important;box-shadow:0 10px 28px rgba(37,99,235,.2)!important}
+.btn.alt{background:rgba(255,255,255,.8)!important;color:#2455d6!important;border-color:#b9c9e5!important}
+section{border-bottom:1px solid #e5eaf2!important}
+.kicker{color:#2563eb!important}
+.title{color:#182235!important}
+.title span{color:#2563eb!important;text-shadow:0 0 35px rgba(37,99,235,.16)!important}
+.desc{color:#667085!important}
+.robot{border-color:#c9d8ed!important;background:radial-gradient(circle at 55% 40%,#ffffff 0,#eef5ff 36%,#dfeafa 70%,#f6f8fc 100%)!important;box-shadow:inset 0 0 80px rgba(37,99,235,.08),0 22px 55px rgba(50,75,115,.12)!important}
+.robot:before{border-color:#5d91df!important;box-shadow:0 0 40px rgba(37,99,235,.18)!important}
+.number{color:#2563eb!important;opacity:.15!important}
+.section-head p{color:#667085!important}
+.card{border-color:#dfe6ef!important;background:linear-gradient(145deg,#ffffff,#f5f8fc)!important;box-shadow:0 14px 38px rgba(35,58,94,.07)!important}
+.card:hover{border-color:#4d86e8!important;box-shadow:0 18px 45px rgba(37,99,235,.13)!important}
+.card p{color:#667085!important}
+.project{border-color:#d8e2ef!important;background:radial-gradient(circle at 70% 20%,#dcecff,#ffffff 58%)!important;box-shadow:0 14px 38px rgba(35,58,94,.06)}
+.project p{color:#667085!important}
+.contact-card{border-color:#dfe6ef!important;background:#ffffff!important;box-shadow:0 14px 38px rgba(35,58,94,.07)}
+.contact-card p{color:#667085!important}
+footer{background:#ffffff!important;color:#667085!important;border-top-color:#e3e9f2!important}
+.back{background:#ffffff!important;color:#2563eb!important;box-shadow:0 8px 25px rgba(37,99,235,.14)!important}
+
+/* Rating cards */
+.rating-card{border-color:#dce4ef!important;background:linear-gradient(145deg,#ffffff,#f4f7fb)!important;box-shadow:0 14px 40px rgba(34,58,95,.08)!important}
+.rating-card small{color:#667085!important}
+.rating-result{border-color:#dce4ef!important;background:rgba(255,255,255,.94)!important;box-shadow:0 12px 32px rgba(34,58,95,.07)!important}
+.rating-result p{color:#667085!important}
+
+/* Keep special effects luxurious on the light background */
+.epic-effect .effect-flash{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.75),rgba(255,215,120,.24) 20%,rgba(130,190,255,.1) 42%,transparent 62%)}
+
+
+/* ===== PREMIUM BROWN & WHITE THEME ===== */
+html,body{background:#faf8f5!important;color:#30251f!important}
+body:before{background:linear-gradient(rgba(126,82,50,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(126,82,50,.045) 1px,transparent 1px)!important}
+nav{background:rgba(255,255,255,.93)!important;border-bottom:1px solid #e8ded5!important;box-shadow:0 8px 30px rgba(82,55,37,.07)}
+.logo{color:#30251f!important}
+.logo span{color:#8a5a3b!important}
+.navlinks a{color:#69584b!important}
+.navlinks a:hover{color:#8a5a3b!important}
+.btn{background:linear-gradient(135deg,#a8734f,#74462f)!important;border-color:#8d5b3d!important;box-shadow:0 10px 28px rgba(116,70,47,.2)!important}
+.btn.alt{background:#fffdfb!important;color:#74462f!important;border-color:#cdb9aa!important}
+.kicker{color:#8a5a3b!important}
+.title{color:#30251f!important}
+.title span{color:#8a5a3b!important;text-shadow:0 0 35px rgba(138,90,59,.16)!important}
+.desc{color:#75675d!important}
+.robot{border-color:#d9c6b7!important;background:radial-gradient(circle at 55% 40%,#ffffff 0,#f7efe9 36%,#ead8c9 70%,#faf8f5 100%)!important;box-shadow:inset 0 0 80px rgba(138,90,59,.08),0 22px 55px rgba(82,55,37,.12)!important}
+.robot:before{border-color:#a97858!important;box-shadow:0 0 40px rgba(138,90,59,.18)!important}
+.robot:after{color:#9a6545!important;text-shadow:0 0 30px rgba(154,101,69,.35)!important}
+.number{color:#8a5a3b!important}
+.section-head p{color:#75675d!important}
+.card{border-color:#e5d9d0!important;background:linear-gradient(145deg,#ffffff,#faf5f1)!important;box-shadow:0 14px 38px rgba(82,55,37,.07)!important}
+.card:hover{border-color:#a8734f!important;box-shadow:0 18px 45px rgba(116,70,47,.13)!important}
+.icon{color:#9a6545!important}
+.card p{color:#75675d!important}
+.project{border-color:#dfd0c5!important;background:radial-gradient(circle at 70% 20%,#ead8c9,#ffffff 58%)!important;box-shadow:0 14px 38px rgba(82,55,37,.06)!important}
+.project:before{border-color:#a8734f!important}
+.tag{color:#8a5a3b!important}
+.project p{color:#75675d!important}
+.contact-card{border-color:#e5d9d0!important;background:#ffffff!important;box-shadow:0 14px 38px rgba(82,55,37,.07)!important}
+.contact-card p{color:#75675d!important}
+footer{background:#ffffff!important;color:#75675d!important;border-top-color:#e8ded5!important}
+.back{background:#ffffff!important;color:#8a5a3b!important;border-color:#b99178!important;box-shadow:0 8px 25px rgba(116,70,47,.14)!important}
+
+/* Rating */
+.rating-card{border-color:#e2d6cd!important;background:linear-gradient(145deg,#ffffff,#faf5f1)!important;box-shadow:0 14px 40px rgba(82,55,37,.08)!important}
+.rating-card small{color:#75675d!important}
+.rating-card:hover{border-color:#a8734f!important;box-shadow:0 18px 45px rgba(116,70,47,.15)!important}
+.rating-result{border-color:#e2d6cd!important;background:rgba(255,255,255,.96)!important;box-shadow:0 12px 32px rgba(82,55,37,.07)!important}
+.rating-result>span{color:#8a5a3b!important}
+.rating-result p{color:#75675d!important}
+
+/* Rating selection accents */
+.rating-epic:hover,.rating-epic.selected{border-color:#b38a54!important;box-shadow:0 0 55px rgba(179,138,84,.2)!important}
+.rating-good:hover,.rating-good.selected{border-color:#b85f32!important;box-shadow:0 0 55px rgba(184,95,50,.2)!important}
+.rating-bad:hover,.rating-bad.selected{border-color:#8c786b!important;box-shadow:0 0 55px rgba(110,88,72,.16)!important}
+
+
+/* ===== RATING ICON & TEXT FIX ===== */
+.rating-card .rating-icon{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:62px;
+  height:62px;
+  margin-bottom:18px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fff8f1,#f1dfd1);
+  color:#8a5a3b!important;
+  font-size:34px!important;
+  line-height:1;
+  text-shadow:0 4px 14px rgba(116,70,47,.16)!important;
+  box-shadow:0 8px 22px rgba(116,70,47,.10);
+}
+.rating-card strong{
+  position:relative;
+  z-index:2;
+  display:block;
+  color:#30251f!important;
+  font:800 18px Orbitron!important;
+  letter-spacing:.4px;
+}
+.rating-card small{
+  position:relative;
+  z-index:2;
+  display:block;
+  color:#75675d!important;
+}
+.rating-epic .rating-icon{
+  color:#9a6a25!important;
+  background:linear-gradient(145deg,#fff9e8,#f3dfb5);
+}
+.rating-good .rating-icon{
+  color:#c65325!important;
+  background:linear-gradient(145deg,#fff1e8,#f5d1bc);
+}
+.rating-bad .rating-icon{
+  color:#765746!important;
+  background:linear-gradient(145deg,#f8f4f0,#e7ddd5);
+}
+.rating-card:hover .rating-icon{
+  transform:translateY(-2px) scale(1.05);
+  transition:transform .25s ease;
+}
+
+
+/* ===== EIGHTSPARK PROJECT — POLISHED RESPONSIVE LAYER ===== */
+:root{
+  --brown-900:#302019;
+  --brown-700:#6f432c;
+  --brown-600:#8a5a3b;
+  --brown-500:#a8734f;
+  --cream:#faf7f3;
+  --line:#e7ddd4;
+  --text:#30251f;
+  --muted:#75675d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  overflow-x:hidden;
+  background:var(--cream)!important;
+  color:var(--text)!important;
+  -webkit-font-smoothing:antialiased;
+}
+nav{
+  height:76px!important;
+  padding:0 clamp(18px,5vw,7%)!important;
+  gap:18px;
+}
+.logo{
+  font-size:clamp(16px,2vw,21px)!important;
+  white-space:nowrap;
+}
+.logo span{color:var(--brown-600)!important}
+.navlinks{gap:clamp(14px,2.5vw,30px)!important}
+.navlinks a{font-size:12px!important}
+section{scroll-margin-top:90px}
+
+/* Hero */
+.hero{
+  min-height:calc(100vh - 76px);
+  padding-top:100px!important;
+}
+.hero-grid{
+  align-items:center;
+  gap:clamp(28px,5vw,70px);
+}
+.title{
+  font-size:clamp(38px,6vw,76px)!important;
+  line-height:.98!important;
+  letter-spacing:-1.5px;
+}
+.desc{font-size:clamp(15px,1.7vw,18px)!important;line-height:1.8!important}
+.robot{min-height:480px!important;border-radius:28px!important}
+
+/* Cards */
+.card,.project,.contact-card,.rating-card,.rating-result{
+  border-radius:20px!important;
+}
+.card,.project,.rating-card{
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.card:hover,.project:hover,.rating-card:hover{
+  transform:translateY(-5px);
+}
+
+/* Rating */
+.rating-section{
+  position:relative;
+  padding:clamp(55px,8vw,100px) 6%!important;
+  background:
+    radial-gradient(circle at 10% 20%,rgba(183,138,84,.08),transparent 28%),
+    radial-gradient(circle at 90% 70%,rgba(138,90,59,.07),transparent 30%),
+    #fffdfb!important;
+}
+.rating-grid{max-width:1180px;margin:30px auto 0}
+.rating-card{min-height:205px!important}
+.rating-card .rating-icon{width:68px!important;height:68px!important}
+.rating-result{max-width:1180px;margin:24px auto 0!important}
+
+/* Footer */
+footer{
+  gap:28px;
+  flex-wrap:wrap;
+  padding:45px 7%!important;
+}
+footer > *{max-width:100%}
+
+/* Mobile */
+@media(max-width:900px){
+  nav{height:68px!important}
+  .navlinks{display:none!important}
+  nav .btn{padding:12px 17px!important;font-size:11px!important}
+  .hero{
+    min-height:auto;
+    padding:105px 6% 55px!important;
+  }
+  .hero-grid{grid-template-columns:1fr!important}
+  .robot{min-height:340px!important;order:-1}
+  .title{font-size:clamp(36px,11vw,58px)!important}
+  .rating-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:520px){
+  .logo{font-size:15px!important}
+  .hero{padding-top:92px!important}
+  .robot{min-height:270px!important;border-radius:22px!important}
+  .btn{min-height:48px}
+  .rating-card{min-height:170px!important;padding:23px 20px!important}
+  .rating-card strong{font-size:17px!important}
+  footer{padding:35px 6%!important}
+}
+
+
+/* =========================================================
+   EIGHTSPARK PROJECT — ULTRA PREMIUM EXPERIENCE
+   ========================================================= */
+:root{
+  --espresso:#2d1c14;
+  --brown:#70442d;
+  --copper:#a8734f;
+  --gold:#b58a55;
+  --cream:#fbf8f4;
+  --paper:#fffdfb;
+  --ink:#2f2823;
+  --muted:#766b63;
+  --line:#e8ddd4;
+  --glow:rgba(168,115,79,.22);
+}
+body{
+  background:
+    radial-gradient(circle at 8% 12%,rgba(181,138,85,.12),transparent 24%),
+    radial-gradient(circle at 92% 34%,rgba(168,115,79,.09),transparent 25%),
+    linear-gradient(180deg,#fffdfb 0%,#f8f4ef 100%)!important;
+}
+body:after{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:radial-gradient(rgba(112,68,45,.08) .7px,transparent .7px);
+  background-size:24px 24px;
+  mask-image:linear-gradient(to bottom,black,transparent 80%);
+}
+nav{
+  height:78px!important;
+  background:rgba(255,253,251,.78)!important;
+  backdrop-filter:blur(22px) saturate(140%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(140%);
+  border-bottom:1px solid rgba(112,68,45,.12)!important;
+  box-shadow:0 12px 40px rgba(70,42,27,.06)!important;
+}
+nav:after{
+  content:"";
+  position:absolute;left:7%;right:7%;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,#b58a55,transparent);
+  opacity:.45;
+}
+.logo{
+  letter-spacing:.8px!important;
+  text-shadow:0 4px 18px rgba(112,68,45,.08);
+}
+.logo:before{
+  content:"✦";
+  color:var(--gold);
+  font-size:11px;
+  margin-right:7px;
+  vertical-align:middle;
+}
+.btn{
+  border-radius:13px!important;
+  box-shadow:0 12px 28px rgba(112,68,45,.18),inset 0 1px rgba(255,255,255,.28)!important;
+  position:relative;overflow:hidden;
+}
+.btn:after{
+  content:"";
+  position:absolute;top:-120%;left:-30%;width:25%;height:340%;
+  transform:rotate(24deg);
+  background:rgba(255,255,255,.28);
+  transition:left .55s ease;
+}
+.btn:hover:after{left:125%}
+
+/* Hero */
+.hero{
+  position:relative;
+  min-height:calc(100vh - 78px)!important;
+  overflow:hidden;
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;
+  filter:blur(2px);
+}
+.hero:before{
+  width:420px;height:420px;right:-160px;top:80px;
+  background:radial-gradient(circle,rgba(181,138,85,.17),transparent 68%);
+}
+.hero:after{
+  width:330px;height:330px;left:-150px;bottom:-80px;
+  background:radial-gradient(circle,rgba(168,115,79,.13),transparent 68%);
+}
+.kicker{
+  display:inline-flex!important;align-items:center;gap:9px;
+  padding:8px 13px!important;
+  border:1px solid #e1cdbd!important;
+  border-radius:999px!important;
+  background:rgba(255,250,246,.8)!important;
+  box-shadow:0 8px 24px rgba(112,68,45,.07);
+}
+.kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#b58a55;box-shadow:0 0 14px #b58a55}
+.title{
+  letter-spacing:-2px!important;
+  text-wrap:balance;
+}
+.title span{
+  background:linear-gradient(90deg,#70442d,#b58a55,#8b583b,#70442d);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent!important;
+  background-size:220% auto;
+  animation:brandShimmer 7s linear infinite;
+}
+@keyframes brandShimmer{to{background-position:220% center}}
+.desc{max-width:620px!important}
+.hero .btn{transform:translateZ(0);transition:.25s ease}
+.hero .btn:hover{transform:translateY(-3px)}
+
+/* Futuristic showcase */
+.robot{
+  border-radius:30px!important;
+  min-height:500px!important;
+  background:
+    radial-gradient(circle at 50% 38%,rgba(255,255,255,.98),transparent 25%),
+    radial-gradient(circle at 50% 48%,rgba(168,115,79,.14),transparent 52%),
+    linear-gradient(145deg,#fff,#f1e5db)!important;
+  border:1px solid rgba(112,68,45,.22)!important;
+  box-shadow:0 30px 80px rgba(70,42,27,.13),inset 0 0 70px rgba(255,255,255,.8)!important;
+}
+.robot:before{
+  border-color:rgba(112,68,45,.28)!important;
+  box-shadow:inset 0 0 30px rgba(181,138,85,.09),0 0 35px rgba(168,115,79,.08)!important;
+}
+.robot:after{
+  content:"E8";
+  position:absolute;top:22px;right:26px;
+  font:700 12px Orbitron;letter-spacing:3px;color:#a8734f;
+  opacity:.65;
+}
+.robot .number{font-size:clamp(58px,8vw,92px)!important}
+
+/* Section headings */
+.section-head{
+  position:relative;
+}
+.section-head:after{
+  content:"";
+  display:block;width:72px;height:3px;margin-top:18px;
+  border-radius:99px;
+  background:linear-gradient(90deg,#70442d,#b58a55,transparent);
+}
+
+/* Cards */
+.card,.project,.contact-card,.rating-card,.rating-result{
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(250,245,240,.96))!important;
+  border:1px solid rgba(112,68,45,.13)!important;
+  box-shadow:0 18px 50px rgba(70,42,27,.075)!important;
+}
+.card,.project,.rating-card{
+  position:relative;overflow:hidden;
+}
+.card:before,.project:before,.rating-card:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.7),transparent 38%);
+}
+.card:hover,.project:hover,.rating-card:hover{
+  transform:translateY(-7px)!important;
+  border-color:rgba(168,115,79,.42)!important;
+  box-shadow:0 25px 60px rgba(70,42,27,.13)!important;
+}
+.icon{
+  filter:drop-shadow(0 7px 14px rgba(112,68,45,.13));
+}
+
+/* Rating becomes the centerpiece */
+.rating-section{
+  background:
+    radial-gradient(circle at 20% 10%,rgba(181,138,85,.13),transparent 28%),
+    radial-gradient(circle at 80% 80%,rgba(112,68,45,.07),transparent 32%),
+    #fffdfb!important;
+}
+.rating-grid{gap:20px!important}
+.rating-card{
+  min-height:225px!important;
+  cursor:pointer;
+}
+.rating-card .rating-icon{
+  width:74px!important;height:74px!important;
+  border-radius:20px!important;
+  box-shadow:0 14px 30px rgba(112,68,45,.12)!important;
+}
+.rating-card strong{
+  font-size:20px!important;
+  letter-spacing:.8px!important;
+}
+.rating-card small{line-height:1.65!important}
+.rating-card.selected{
+  transform:translateY(-8px) scale(1.01)!important;
+}
+.rating-result{
+  min-height:105px!important;
+  border-radius:22px!important;
+  animation:resultIn .45s ease both;
+}
+@keyframes resultIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Decorative labels */
+.project .tag{
+  border-radius:999px!important;
+  padding:6px 10px!important;
+  background:#f2e6dd!important;
+  border:1px solid #e4d2c5;
+}
+
+/* Footer */
+footer{
+  background:linear-gradient(180deg,#fffdfb,#f6f0ea)!important;
+  position:relative;
+}
+footer:before{
+  content:"EIGHTSPARK PROJECT";
+  display:block;
+  font:800 clamp(34px,8vw,90px) Orbitron;
+  color:#70442d;
+  opacity:.035;
+  position:absolute;left:7%;right:7%;top:8px;
+  pointer-events:none;white-space:nowrap;overflow:hidden;
+}
+
+/* Scroll reveal helpers */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* Mobile */
+@media(max-width:900px){
+  .hero{padding-top:105px!important}
+  .robot{min-height:350px!important;order:-1}
+}
+@media(max-width:600px){
+  nav{height:68px!important}
+  .logo{font-size:14px!important}
+  .hero{padding:92px 6% 55px!important}
+  .title{letter-spacing:-1.2px!important}
+  .robot{min-height:285px!important;border-radius:24px!important}
+  .rating-card{min-height:190px!important}
+  .rating-card .rating-icon{width:64px!important;height:64px!important}
+}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
+}
+
+</style>
+<meta name="theme-color" content="#8a5a3b">
+</head>
+<body>
+<nav>
+  <div class="logo">ROBOT<span>IX</span></div>
+  <div class="navlinks">
+    <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY</a><a href="#projects">PROJECTS</a><a href="#rating">RATING</a><a href="#contact">CONTACT</a>
+  </div>
+  <a class="btn" href="#projects">GET STARTED</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="reveal">
+      <div class="kicker">ROBOTICS • FUTURE • INNOVATION</div>
+      <h1 class="title">EIGHTSPARK<br><span>PROJECT</span></h1>
+      <p class="desc">Selamat datang di EIGHTSPARK CLASS. Kami baru saja mengembangkan web ini dan mencoba untuk menampilkan kemampuan kami.</p>
+      <div class="actions"><a class="btn" href="#about">LIAT STRUKTUR NYA →</a><a class="btn alt" href="#technology">PELAJARI LEBIH LANJUT</a></div>
+    </div>
+    <div class="robot reveal"><div class="number">01</div></div>
+  </div>
+</section>
+
+<section id="about"><div class="inner">
+  <div class="section-head reveal"><div class="kicker">TENTANG KAMI</div><h2>INOVASI TANPA BATAS</h2><p>Tempat untuk memperkenalkan tim, organisasi, atau proyek robotik kamu. Ganti teks ini dengan cerita asli, visi, misi, atau informasi lain yang ingin ditampilkan.</p></div>
+  <div class="cards">
+    <div class="card reveal"><div class="icon">◈</div><h3>TEKNOLOGI CANGGIH</h3><p>Eksplorasi AI, sensor, otomasi, dan sistem robotik modern.</p></div>
+    <div class="card reveal"><div class="icon">◇</div><h3>DESAIN CERDAS</h3><p>Antarmuka futuristik yang tetap nyaman digunakan di berbagai perangkat.</p></div>
+    <div class="card reveal"><div class="icon">⌁</div><h3>PERFORMA OPTIMAL</h3><p>Struktur sederhana, responsif, dan mudah dikembangkan.</p></div>
+  </div>
+</div></section>
+
+<section id="technology"><div class="inner">
+  <div class="section-head reveal"><div class="kicker">TEKNOLOGI</div><h2>DIDUKUNG TEKNOLOGI TERKINI</h2><p>Bagian ini bisa dipakai untuk menjelaskan teknologi yang digunakan dalam proyek kamu.</p></div>
+  <div class="cards">
+    <div class="card reveal"><div class="icon">01</div><h3>AI & MACHINE LEARNING</h3><p>Kecerdasan buatan untuk membuat sistem mampu memproses data dan mengambil keputusan.</p></div>
+    <div class="card reveal"><div class="icon">02</div><h3>ADVANCED SENSORS</h3><p>Sensor presisi untuk membaca lingkungan dan mendukung sistem otomatis.</p></div>
+    <div class="card reveal"><div class="icon">03</div><h3>ROBOTIC AUTOMATION</h3><p>Otomasi untuk meningkatkan efisiensi dan mengurangi pekerjaan berulang.</p></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="inner">
+  <div class="section-head reveal"><div class="kicker">PROYEK KAMI</div><h2>PROYEK TERBARU</h2><p>Contoh kartu proyek. Nantinya setiap kartu bisa diarahkan ke halaman detailnya.</p></div>
+  <div class="projects">
+    <article class="project reveal"><div class="tag">PROJECT 01</div><h3>ROBOT GUARDIAN</h3><p>Robot penjaga pintar dengan sistem AI.</p></article>
+    <article class="project reveal"><div class="tag">PROJECT 02</div><h3>ROBO ARM MK-II</h3><p>Lengan robot presisi untuk otomasi industri.</p></article>
+    <article class="project reveal"><div class="tag">PROJECT 03</div><h3>AUTONOMOUS ROVER</h3><p>Robot penjelajah untuk berbagai medan.</p></article>
+  </div>
+</div></section>
+
+<section id="contact"><div class="inner">
+  <div class="section-head reveal"><div class="kicker">HUBUNGI KAMI</div><h2>SIAP BERKOLABORASI?</h2><p>Ganti informasi di bawah dengan kontak milikmu. Tombol ini juga bisa dihubungkan ke email, WhatsApp, atau halaman kontak terpisah.</p></div>
+  <div class="contact-box">
+    <div class="contact-card reveal"><div class="kicker">EMAIL</div><p>hello@EIGHTSPARK PROJECT.id</p></div>
+    <div class="contact-card reveal"><div class="kicker">LOKASI</div><p>Indonesia • Future Technology Lab</p></div>
+  </div>
+</div></section>
+
+
+<section id="rating" class="rating-section">
+  <div class="inner">
+    <div class="section-head reveal">
+      <div class="kicker">PENILAIAN WEBSITE</div>
+      <h2>GIMANA MENURUTMU?</h2>
+      <p>Pilih penilaianmu dan lihat efek spesialnya. Setiap pilihan punya suasana yang berbeda.</p>
+    </div>
+
+    <div class="rating-grid">
+      <button type="button" class="rating-card rating-epic" data-rating="epic">
+        <span class="rating-icon">♛</span>
+        <strong>SANGAT BAGUS</strong>
+        <small>Efek kerajaan • naga • aura mewah</small>
+      </button>
+
+      <button type="button" class="rating-card rating-good" data-rating="good">
+        <span class="rating-icon">🔥</span>
+        <strong>BAGUS</strong>
+        <small>Efek api • energi • semangat</small>
+      </button>
+
+      <button type="button" class="rating-card rating-bad" data-rating="bad">
+        <span class="rating-icon">⚙</span>
+        <strong>KURENG</strong>
+        <small>Mode upgrade • alat • perbaikan</small>
+      </button>
+    </div>
+
+    <div class="rating-result" id="ratingResult" aria-live="polite">
+      <span id="ratingResultIcon">✦</span>
+      <div>
+        <b id="ratingResultTitle">PILIH PENILAIANMU</b>
+        <p id="ratingResultText">Efek spesial akan muncul setelah kamu memilih.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="effectLayer" class="effect-layer" aria-hidden="true"></div>
+
+<footer><div class="logo">ROBOT<span>IX</span></div><div>© 2026 EIGHTSPARK PROJECT.</div></footer>
+<button class="back" id="back" title="Kembali ke atas">↑</button>
+
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('back').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+  const ratingCards = document.querySelectorAll('.rating-card');
+  const ratingResult = document.getElementById('ratingResult');
+  const ratingResultIcon = document.getElementById('ratingResultIcon');
+  const ratingResultTitle = document.getElementById('ratingResultTitle');
+  const ratingResultText = document.getElementById('ratingResultText');
+  const effectLayer = document.getElementById('effectLayer');
+
+  const ratingData = {
+    epic: {
+      icon:'♛',
+      title:'SANGAT BAGUS — ROYAL MODE!',
+      text:'Mantap! Website naik ke mode kerajaan. Nikmati aura naga dan kemewahan.',
+      symbols:['♛','♕','🐉','✦','◆','♜'],
+      mode:'epic'
+    },
+    good: {
+      icon:'🔥',
+      title:'BAGUS — FIRE MODE!',
+      text:'Gas terus! Semangatmu menyalakan energi dan api di seluruh halaman.',
+      symbols:['🔥','✦','•','🔥','⚡','✹'],
+      mode:'good'
+    },
+    bad: {
+      icon:'⚙',
+      title:'KURENG — UPGRADE MODE!',
+      text:'Oke, berarti masih ada yang harus diperbaiki. Sistem upgrade sedang bekerja!',
+      symbols:['⚙','🔧','⚒','⚙','✚','🔩'],
+      mode:'bad'
+    }
+  };
+
+  function playRatingEffect(type){
+    const data = ratingData[type];
+    effectLayer.innerHTML = '<div class="effect-flash"></div>';
+    effectLayer.className = 'effect-layer active ' + type + '-effect';
+
+    document.body.classList.remove('epic-mode','good-mode','bad-mode');
+    void document.body.offsetWidth;
+    document.body.classList.add(data.mode + '-mode');
+
+    if(type === 'epic'){
+      const symbols=['✦','✧','◆','♛','♕','✦','◇','✧'];
+      for(let i=0;i<34;i++){
+        const p=document.createElement('span');
+        p.className='effect-particle';
+        p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+        p.style.color=Math.random()>.45?'#ffe29a':'#9fd7ff';
+        p.style.setProperty('--x',`${(Math.random()-.5)*105}vw`);
+        p.style.setProperty('--y',`${(Math.random()-.5)*100}vh`);
+        p.style.setProperty('--s',`${.5+Math.random()*1.7}`);
+        p.style.setProperty('--r',`${(Math.random()-.5)*900}deg`);
+        p.style.animationDelay=`${Math.random()*.3}s`;
+        effectLayer.appendChild(p);
+      }
+      const dragon=document.createElement('span');
+      dragon.className='effect-particle';
+      dragon.textContent='🐉';
+      dragon.style.fontSize='clamp(55px,12vw,130px)';
+      dragon.style.filter='drop-shadow(0 0 25px rgba(255,210,100,.75))';
+      dragon.style.setProperty('--x','0vw');
+      dragon.style.setProperty('--y','-5vh');
+      dragon.style.setProperty('--s','1');
+      dragon.style.setProperty('--r','0deg');
+      dragon.style.animationDuration='1.7s';
+      effectLayer.appendChild(dragon);
+    }
+
+    if(type === 'good'){
+      const flames=['🔥','🔥','🟠','✦','🔥','•'];
+      for(let i=0;i<30;i++){
+        const p=document.createElement('span');
+        p.className='effect-particle';
+        p.textContent=flames[Math.floor(Math.random()*flames.length)];
+        p.style.color=Math.random()>.35?'#ff8a00':'#ffd35a';
+        p.style.setProperty('--x',`${(Math.random()-.5)*90}vw`);
+        p.style.setProperty('--y',`${-10-Math.random()*85}vh`);
+        p.style.setProperty('--s',`${.6+Math.random()*1.6}`);
+        p.style.setProperty('--r',`${(Math.random()-.5)*700}deg`);
+        p.style.animationDuration=`${1.1+Math.random()*.7}s`;
+        p.style.animationDelay=`${Math.random()*.35}s`;
+        effectLayer.appendChild(p);
+      }
+      const ghost=document.createElement('div');
+      ghost.className='ghost-rider';
+      ghost.textContent='☠';
+      effectLayer.appendChild(ghost);
+    }
+
+    if(type === 'bad'){
+      const tools=['🔧','🪛','⚙','🔩','🛠','L','🔨','⚙'];
+      for(let i=0;i<32;i++){
+        const p=document.createElement('span');
+        p.className='effect-particle tool-particle';
+        p.textContent=tools[Math.floor(Math.random()*tools.length)];
+        p.style.color=Math.random()>.5?'#b7c7d5':'#71899d';
+        p.style.setProperty('--x',`${(Math.random()-.5)*95}vw`);
+        p.style.setProperty('--y',`${(Math.random()-.5)*90}vh`);
+        p.style.setProperty('--s',`${.55+Math.random()*1.35}`);
+        p.style.setProperty('--r',`${(Math.random()-.5)*1000}deg`);
+        p.style.animation='toolSparks 1.5s cubic-bezier(.15,.7,.2,1) forwards';
+        p.style.animationDelay=`${Math.random()*.3}s`;
+        effectLayer.appendChild(p);
+      }
+    }
+
+    setTimeout(()=>effectLayer.classList.remove('active'),2200);
+    setTimeout(()=>document.body.classList.remove(data.mode + '-mode'),1500);
+  }
+
+  ratingCards.forEach(card=>{
+    card.addEventListener('pointerdown',(event)=>{
+      event.preventDefault();
+      const type=card.dataset.rating;
+      const data=ratingData[type];
+
+      ratingCards.forEach(c=>c.classList.remove('selected'));
+      card.classList.add('selected');
+
+      ratingResult.className='rating-result '+type;
+      ratingResultIcon.textContent=data.icon;
+      ratingResultTitle.textContent=data.title;
+      ratingResultText.textContent=data.text;
+
+      playRatingEffect(type);
+    });
+  });
+
+</script>
+
+<script>
+(() => {
+  const selectors = '.section-head,.card,.project,.contact-card,.rating-card,.rating-result';
+  const items = document.querySelectorAll(selectors);
+  items.forEach((el,i) => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = `${Math.min(i * 35, 220)}ms`;
+  });
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('show'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -40px'});
+  items.forEach(el => io.observe(el));
+})();
+</script>
+
+</body>
+</html>
